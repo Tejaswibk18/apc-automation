@@ -1,0 +1,28 @@
+2026-07-16 15:20:01,378 | INFO     | AFC Automation Started
+2026-07-16 15:20:01,378 | WARNING  | This is a warning
+2026-07-16 15:20:01,379 | ERROR    | This is an error
+2026-07-16 15:24:46,600 | INFO     | Disconnected from server1
+2026-07-16 15:26:08,714 | ERROR    | Failed to connect to server1: timed out
+2026-07-16 15:26:08,715 | INFO     | Disconnected from server1
+2026-07-16 15:28:22,126 | ERROR    | Failed to connect to server1: timed out
+2026-07-16 15:28:22,127 | INFO     | Disconnected from server1
+2026-07-16 15:38:39,048 | INFO     | ============================================================
+2026-07-16 15:38:39,049 | INFO     | Processing server1
+2026-07-16 15:38:54,056 | ERROR    | Failed to connect to server1: timed out
+2026-07-16 15:38:54,057 | ERROR    | server1 failed : timed out
+2026-07-16 15:38:54,057 | INFO     | Disconnected from server1
+2026-07-16 15:38:54,058 | INFO     | ============================================================
+2026-07-16 15:38:54,058 | INFO     | Processing server2
+2026-07-16 15:39:09,070 | ERROR    | Failed to connect to server2: timed out
+2026-07-16 15:39:09,070 | ERROR    | server2 failed : timed out
+2026-07-16 15:39:09,071 | INFO     | Disconnected from server2
+2026-07-16 15:40:59,271 | INFO     | ============================================================
+2026-07-16 15:40:59,271 | INFO     | Processing server1
+2026-07-16 15:41:14,280 | ERROR    | Failed to connect to server1: timed out
+2026-07-16 15:41:14,282 | ERROR    | server1 failed : timed out
+2026-07-16 15:41:14,283 | INFO     | Disconnected from server1
+2026-07-16 15:41:14,284 | INFO     | ============================================================
+2026-07-16 15:41:14,284 | INFO     | Processing server2
+2026-07-16 15:41:29,288 | ERROR    | Failed to connect to server2: timed out
+2026-07-16 15:41:29,288 | ERROR    | server2 failed : timed out
+2026-07-16 15:41:29,289 | INFO     | Disconnected from server2
