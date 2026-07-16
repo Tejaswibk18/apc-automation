@@ -9,9 +9,16 @@ class AFCAutomation:
     Main AFC Automation workflow.
     """
 
-    def __init__(self, logger):
+    def __init__(self, logger, config: dict = None, servers_file: str = None):
         self.logger = logger
-        self.loader = ConfigLoader()
+        self.config = config or {
+            "action": "dump",
+            "reboot_after_apply": False,
+            "options": {}
+        }
+        self.loader = (
+            ConfigLoader(servers_file) if servers_file else ConfigLoader()
+        )
 
     def run(self):
         servers = self.loader.load_servers()
@@ -26,9 +33,12 @@ class AFCAutomation:
             try:
                 ssh.connect()
 
-                server.os_type = OSDetector.detect(ssh)
+                if not server.os_type:
+                    server.os_type = OSDetector.detect(ssh)
+                    self.logger.info(f"Detected OS: {server.os_type}")
+                else:
+                    self.logger.info(f"Using configured OS: {server.os_type}")
 
-                self.logger.info(f"Detected OS : {server.os_type}")
 
                 runner = RunnerFactory.get_runner(
                     server.os_type,
@@ -36,11 +46,13 @@ class AFCAutomation:
                     self.logger
                 )
 
-                output_file = runner.run()
+                output_file = runner.run(self.config)
 
-                self.logger.info(
-                    f"Artifacts saved to {output_file}"
-                )
+
+                if output_file:
+                    self.logger.info(
+                        f"Artifacts saved to {output_file}"
+                    )
 
             except Exception as e:
                 self.logger.error(

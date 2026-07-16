@@ -1,35 +1,86 @@
 from pathlib import Path
-
 from src.runners.base_runner import BaseRunner
+from src.parsers.afc_parser import AFCParser
 
 
 class WindowsRunner(BaseRunner):
 
-    def run(self):
+    def run(self, config: dict):
         self.logger.info("Starting AFC Windows workflow...")
+
+        action = config.get("action", "dump")
+        options = config.get("options", {})
+        reboot_after_apply = config.get("reboot_after_apply", False)
 
         executable = self.uploader.upload("windows")
 
-        status, output, error = self.executor.execute(
-            "windows",
-            executable
-        )
+        if action == "version":
+            status, output, error = self.executor.execute(
+                "windows", executable, "-v"
+            )
+            if status != 0:
+                raise RuntimeError(f"Failed to get version: {error}")
+            self.logger.info(f"AFC Tool Version on Remote: {output}")
+            return None
 
-        if status != 0:
-            raise RuntimeError(error)
+        elif action == "restore":
+            self.logger.info("Restoring BIOS settings to VFR defaults...")
+            status, output, error = self.executor.execute(
+                "windows", executable, "-r"
+            )
+            if status != 0:
+                raise RuntimeError(f"Failed to restore defaults: {error}")
+            self.logger.info(output)
 
-        # Update this after AFC output filename is known
-        remote_output = "C:/Windows/Temp/afc_output.txt"
+            if reboot_after_apply:
+                self.executor.reboot("windows")
+            return None
 
-        local_output = Path(
-            "outputs/windows"
-        ) / self.ssh.server.name / "afc_output.txt"
+        elif action == "modify":
+            if not options:
+                self.logger.warning("No options specified to modify.")
+                return None
 
-        self.downloader.download(
-            remote_output,
-            str(local_output)
-        )
+            modify_str = " ".join([f"{k}={v}" for k, v in options.items()])
+            self.logger.info(f"Modifying options: {modify_str}")
+            status, output, error = self.executor.execute(
+                "windows", executable, f"-m {modify_str}"
+            )
+            if status != 0:
+                raise RuntimeError(f"Failed to modify options: {error}")
+            self.logger.info(output)
 
-        self.logger.info("Windows workflow completed.")
+            if reboot_after_apply:
+                self.executor.reboot("windows")
+            return None
 
-        return local_output
+        elif action == "dump":
+            self.logger.info("Dumping BIOS settings...")
+            status, output, error = self.executor.execute(
+                "windows", executable, "-p"
+            )
+            if status != 0:
+                raise RuntimeError(f"Failed to dump settings: {error}")
+
+            remote_output = "C:/Windows/Temp/bios_options_dumped.xml"
+            local_xml = (
+                Path("outputs/windows")
+                / self.ssh.server.name
+                / "bios_options_dumped.xml"
+            )
+            local_json = (
+                Path("outputs/windows")
+                / self.ssh.server.name
+                / "bios_options_dumped.json"
+            )
+
+            self.downloader.download(remote_output, str(local_xml))
+
+            parser = AFCParser(self.logger)
+            parser.parse(str(local_xml), str(local_json))
+
+            self.logger.info("Windows workflow completed.")
+            return local_json
+
+        else:
+            raise ValueError(f"Unsupported action: {action}")
