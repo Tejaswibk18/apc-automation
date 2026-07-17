@@ -26,3 +26,63 @@
 2026-07-16 15:41:29,288 | ERROR    | Failed to connect to server2: timed out
 2026-07-16 15:41:29,288 | ERROR    | server2 failed : timed out
 2026-07-16 15:41:29,289 | INFO     | Disconnected from server2
+2026-07-17 10:17:00,408 | INFO     | ============================================================
+2026-07-17 10:17:00,408 | INFO     | Processing windows_server_1
+2026-07-17 10:17:15,440 | ERROR    | Failed to connect to windows_server_1: timed out
+2026-07-17 10:17:15,440 | ERROR    | windows_server_1 failed : timed out
+2026-07-17 10:17:15,441 | INFO     | Disconnected from windows_server_1
+2026-07-17 10:17:15,441 | INFO     | ============================================================
+2026-07-17 10:17:15,442 | INFO     | Processing windows_server_2
+2026-07-17 10:17:30,446 | ERROR    | Failed to connect to windows_server_2: timed out
+2026-07-17 10:17:30,446 | ERROR    | windows_server_2 failed : timed out
+2026-07-17 10:17:30,446 | INFO     | Disconnected from windows_server_2
+2026-07-17 10:17:30,446 | INFO     | ============================================================
+2026-07-17 10:17:30,447 | INFO     | Processing linux_server_1
+2026-07-17 10:17:45,450 | ERROR    | Failed to connect to linux_server_1: timed out
+2026-07-17 10:17:45,451 | ERROR    | linux_server_1 failed : timed out
+2026-07-17 10:17:45,451 | INFO     | Disconnected from linux_server_1
+2026-07-17 10:17:45,452 | INFO     | ============================================================
+2026-07-17 10:17:45,452 | INFO     | Processing linux_server_2
+2026-07-17 10:18:00,455 | ERROR    | Failed to connect to linux_server_2: timed out
+2026-07-17 10:18:00,455 | ERROR    | linux_server_2 failed : timed out
+2026-07-17 10:18:00,455 | INFO     | Disconnected from linux_server_2
+2026-07-17 10:18:00,456 | INFO     | ============================================================
+2026-07-17 10:18:00,456 | INFO     | Processing uefi_server_1
+2026-07-17 10:18:15,468 | ERROR    | Failed to connect to uefi_server_1: timed out
+2026-07-17 10:18:15,469 | ERROR    | uefi_server_1 failed : timed out
+2026-07-17 10:18:15,469 | INFO     | Disconnected from uefi_server_1
+2026-07-17 10:18:15,469 | INFO     | ============================================================
+2026-07-17 10:18:15,469 | INFO     | Processing uefi_server_2
+2026-07-17 10:18:30,474 | ERROR    | Failed to connect to uefi_server_2: timed out
+2026-07-17 10:18:30,474 | ERROR    | uefi_server_2 failed : timed out
+2026-07-17 10:18:30,474 | INFO     | Disconnected from uefi_server_2
+2026-07-17 10:52:36,488 | INFO     | ============================================================
+2026-07-17 10:52:36,488 | INFO     | Processing windows_server_1
+2026-07-17 10:52:51,494 | ERROR    | Failed to connect to windows_server_1: timed out
+2026-07-17 10:52:51,495 | ERROR    | windows_server_1 failed : timed out
+2026-07-17 10:52:51,495 | INFO     | Disconnected from windows_server_1
+2026-07-17 10:52:51,495 | INFO     | ============================================================
+2026-07-17 10:52:51,496 | INFO     | Processing windows_server_2
+2026-07-17 10:53:06,508 | ERROR    | Failed to connect to windows_server_2: timed out
+2026-07-17 10:53:06,508 | ERROR    | windows_server_2 failed : timed out
+2026-07-17 10:53:06,509 | INFO     | Disconnected from windows_server_2
+2026-07-17 10:53:06,509 | INFO     | ============================================================
+2026-07-17 10:53:06,510 | INFO     | Processing linux_server_1
+2026-07-17 10:53:21,522 | ERROR    | Failed to connect to linux_server_1: timed out
+2026-07-17 10:53:21,523 | ERROR    | linux_server_1 failed : timed out
+2026-07-17 10:53:21,524 | INFO     | Disconnected from linux_server_1
+2026-07-17 10:53:21,525 | INFO     | ============================================================
+2026-07-17 10:53:21,526 | INFO     | Processing linux_server_2
+2026-07-17 10:53:36,540 | ERROR    | Failed to connect to linux_server_2: timed out
+2026-07-17 10:53:36,541 | ERROR    | linux_server_2 failed : timed out
+2026-07-17 10:53:36,543 | INFO     | Disconnected from linux_server_2
+2026-07-17 10:53:36,543 | INFO     | ============================================================
+2026-07-17 10:53:36,544 | INFO     | Processing uefi_server_1
+2026-07-17 10:53:51,545 | ERROR    | Failed to connect to uefi_server_1: timed out
+2026-07-17 10:53:51,545 | ERROR    | uefi_server_1 failed : timed out
+2026-07-17 10:53:51,546 | INFO     | Disconnected from uefi_server_1
+2026-07-17 10:53:51,547 | INFO     | ============================================================
+2026-07-17 10:53:51,547 | INFO     | Processing uefi_server_2
+2026-07-17 10:54:06,559 | ERROR    | Failed to connect to uefi_server_2: timed out
+2026-07-17 10:54:06,560 | ERROR    | uefi_server_2 failed : timed out
+2026-07-17 10:54:06,560 | INFO     | Disconnected from uefi_server_2

@@ -200,20 +200,34 @@ class UEFIShellRunner(BaseRunner):
                     if child.tag == "option":
                         option_dict[child.attrib.get("name", "")] = child.attrib.get("value", "")
 
-                for opt_name, opt_val in option_dict.items():
-                    if target_value.startswith(("0x", "0X")):
-                        target_value_uni = int(target_value, base=16)
-                    else:
-                        target_value_uni = int(target_value)
-                    
-                    try:
-                        opt_val_uni = int(opt_val, base=16) if opt_val.startswith(("0x", "0X")) else int(opt_val)
-                    except ValueError:
-                        opt_val_uni = None
-
-                    if target_value_uni == opt_val_uni:
-                        new_value = opt_name
+                # Check for exact option name match or case-insensitive match
+                matched_name = None
+                for name in option_dict:
+                    if name.lower() == target_value.lower():
+                        matched_name = name
                         break
+
+                if matched_name:
+                    new_value = matched_name
+                else:
+                    try:
+                        if target_value.startswith(("0x", "0X")):
+                            target_value_uni = int(target_value, base=16)
+                        else:
+                            target_value_uni = int(target_value)
+                    except ValueError:
+                        target_value_uni = None
+
+                    if target_value_uni is not None:
+                        for opt_name, opt_val in option_dict.items():
+                            try:
+                                opt_val_uni = int(opt_val, base=16) if opt_val.startswith(("0x", "0X")) else int(opt_val)
+                            except ValueError:
+                                opt_val_uni = None
+
+                            if target_value_uni == opt_val_uni:
+                                new_value = opt_name
+                                break
 
                 # Create modify element
                 modify_element = ET.Element("modify")
